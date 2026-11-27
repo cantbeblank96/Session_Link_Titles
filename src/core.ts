@@ -1,6 +1,7 @@
 export interface Settings {
   autoPaste: boolean;
   browserFallback: boolean;
+  cookieImportEnabled: boolean;
   browserDomains: string;
   httpTimeoutMs: number;
   browserTimeoutMs: number;
@@ -10,6 +11,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   autoPaste: true, browserFallback: true,
+  cookieImportEnabled: false,
   browserDomains: 'zhihu.com\nbilibili.com\nb23.tv',
   httpTimeoutMs: 6000, browserTimeoutMs: 20000, cacheMinutes: 5, maxTitleLength: 240,
 };
@@ -21,6 +23,7 @@ export function normalizeSettings(value: unknown): Settings {
   return {
     autoPaste: typeof v.autoPaste === 'boolean' ? v.autoPaste : true,
     browserFallback: typeof v.browserFallback === 'boolean' ? v.browserFallback : true,
+    cookieImportEnabled: v.cookieImportEnabled === true,
     browserDomains: typeof v.browserDomains === 'string' ? v.browserDomains : DEFAULT_SETTINGS.browserDomains,
     httpTimeoutMs: num(v.httpTimeoutMs, 6000, 1000, 30000),
     browserTimeoutMs: num(v.browserTimeoutMs, 20000, 3000, 60000),

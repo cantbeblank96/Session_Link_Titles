@@ -1,12 +1,17 @@
 {
   "name": "obsidian-session-link-titles",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Automatic Markdown link titles with a session-aware Obsidian Web viewer fallback.",
   "author": "xukaiming",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/cantbeblank96/Session_Link_Titles.git" },
-  "bugs": { "url": "https://github.com/cantbeblank96/Session_Link_Titles/issues" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cantbeblank96/Session_Link_Titles.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cantbeblank96/Session_Link_Titles/issues"
+  },
   "homepage": "https://github.com/cantbeblank96/Session_Link_Titles#readme",
   "scripts": {
     "dev": "node esbuild.config.mjs --watch",

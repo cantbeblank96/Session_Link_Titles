@@ -1,6 +1,8 @@
 import { Plugin, MarkdownView, Notice, Modal, Setting, type Editor, type TFile, type MarkdownFileInfo } from 'obsidian';
 import { BrowserBridge } from './browser';
 import { httpTitle } from './http';
+import { CookieImporter } from './cookies';
+import { CookieImportModal, webViewerCookieJar } from './cookie-modal';
 import { TitleSettingsTab } from './settings';
 import { DEFAULT_SETTINGS, normalizeSettings, TitleService, type Settings, pasteUrls, protectedContext, markdownLink, findUrls, replaceUnique, httpUrl } from './core';
 
@@ -8,6 +10,7 @@ interface EditJob { marker: string; url: string; file: TFile; editor: Editor }
 export default class SessionLinkTitles extends Plugin {
   settings: Settings = { ...DEFAULT_SETTINGS };
   service!: TitleService;
+  cookieImporter!: CookieImporter;
   private browser!: BrowserBridge;
   private alive = false;
   private plainUntil = 0;
@@ -16,6 +19,7 @@ export default class SessionLinkTitles extends Plugin {
   async onload(): Promise<void> {
     this.settings = normalizeSettings(await this.loadData());
     this.alive = true;
+    this.cookieImporter = new CookieImporter(() => webViewerCookieJar(this.app), () => this.alive && this.settings.cookieImportEnabled);
     this.browser = new BrowserBridge(this.app, () => this.settings.browserTimeoutMs);
     this.service = new TitleService(() => this.settings, url => httpTitle(url, this.settings.httpTimeoutMs), url => this.browser.get(url));
     this.addSettingTab(new TitleSettingsTab(this));
@@ -27,6 +31,7 @@ export default class SessionLinkTitles extends Plugin {
     this.addCommand({ id: 'title-selected-urls', name: 'Add titles to selected URLs', editorCallback: (editor, info) => this.titleExisting(editor, info, true) });
     this.addCommand({ id: 'check-url', name: 'Check a URL', callback: () => new CheckUrlModal(this).open() });
     this.addCommand({ id: 'clear-cache', name: 'Clear title cache', callback: () => { this.service.clear(); new Notice('Title cache cleared.'); } });
+    this.addCommand({ id: 'import-bilibili-cookies', name: 'Import Bilibili cookies', callback: () => this.openCookieImport() });
   }
 
   private onPaste(event: ClipboardEvent, editor: Editor, info: MarkdownView | MarkdownFileInfo): void {
@@ -107,10 +112,22 @@ export default class SessionLinkTitles extends Plugin {
   }
 
   async saveSettings(): Promise<void> { await this.saveData(this.settings); this.service.clear(); }
+  openCookieImport(): void {
+    if (!this.settings.cookieImportEnabled) { new Notice('Enable Bilibili cookie import in the plugin settings first.'); return; }
+    new CookieImportModal(this).open();
+  }
+  async clearImportedCookies(): Promise<void> {
+    try {
+      const failed = await this.cookieImporter.clear();
+      this.service.clear();
+      new Notice(failed ? `Could not clear ${failed} imported cookies. Retry before restarting the app.` : 'Imported cookies cleared. Existing Bilibili login may be affected.');
+    } catch { new Notice('Web viewer cookie access is unavailable.'); }
+  }
   onunload(): void {
     this.alive = false;
     this.service?.stop();
     this.browser?.stop();
+    void this.cookieImporter?.clear().catch(() => undefined);
     for (const job of this.jobs.values()) void this.replaceJob(job, job.url);
     this.jobs.clear();
   }

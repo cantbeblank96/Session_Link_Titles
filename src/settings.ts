@@ -21,6 +21,17 @@ export class TitleSettingsTab extends PluginSettingTab {
     new Setting(el).setName('Maximum title length')
       .addSlider(t => t.setLimits(20, 500, 10).setValue(this.plugin.settings.maxTitleLength).setDynamicTooltip().onChange(async value => { this.plugin.settings.maxTitleLength = value; await this.plugin.saveSettings(); }));
     new Setting(el).setName('Clear title cache').addButton(b => b.setButtonText('Clear').onClick(() => this.plugin.service.clear()));
+    new Setting(el).setName('Bilibili cookie import').setDesc('Optional, off by default. Manually import your own cookie export into the Web viewer for this app session. May replace an existing login. Cookies are never saved in plugin settings.')
+      .addToggle(t => t.setValue(this.plugin.settings.cookieImportEnabled).onChange(async value => {
+        this.plugin.settings.cookieImportEnabled = value;
+        await this.plugin.saveSettings();
+        if (!value) await this.plugin.clearImportedCookies();
+        this.display();
+      }));
+    new Setting(el).setName('Import Bilibili cookies').setDesc('JSON or Netscape cookies.txt with domain information. Keep the source export outside your vault and Git.')
+      .addButton(b => b.setButtonText('Choose file…').setDisabled(!this.plugin.settings.cookieImportEnabled).onClick(() => this.plugin.openCookieImport()));
+    new Setting(el).setName('Clear imported cookies').setDesc('Clears cookies imported during this plugin run. This may sign you out of Bilibili.')
+      .addButton(b => b.setButtonText('Clear imported').onClick(() => this.plugin.clearImportedCookies()));
     el.createEl('p', { cls: 'session-link-titles-note', text: 'Desktop alpha. Browser fallback relies on an internal Web viewer interface and may need updates after Obsidian changes. Disable other automatic title plugins to avoid paste conflicts.' });
   }
 }

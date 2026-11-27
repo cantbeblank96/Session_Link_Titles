@@ -1,7 +1,7 @@
 {
   "id": "session-link-titles",
   "name": "Session Link Titles",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.15.0",
   "description": "Turn pasted URLs into titled Markdown links, with a browser-session fallback for sites that reject ordinary requests.",
   "author": "xukaiming",

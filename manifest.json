@@ -5,5 +5,6 @@
   "minAppVersion": "1.15.0",
   "description": "Turn pasted URLs into titled Markdown links, with a browser-session fallback for sites that reject ordinary requests.",
   "author": "xukaiming",
+  "authorUrl": "https://github.com/cantbeblank96",
   "isDesktopOnly": true
 }

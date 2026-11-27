@@ -4,7 +4,9 @@
 
 An independent desktop Obsidian plugin that turns pasted URLs into titled Markdown links. When ordinary HTTP fetching fails, selected sites can be loaded in Obsidian's core Web viewer using its existing browser session.
 
-**Status: local alpha, version 0.1.0. Not yet published to Community Plugins.** Requires Obsidian 1.15.0 or newer. No dependency on Named Links, Auto Link Title, or the earlier local fallback helper; their source files are not modified.
+**Status: alpha, version 0.1.0. Not yet listed in Community Plugins.** Requires Obsidian 1.15.0 or newer. No dependency on Named Links, Auto Link Title, or the earlier local fallback helper; their source files are not modified.
+
+[Releases](https://github.com/cantbeblank96/Session_Link_Titles/releases) · [Report a bug](https://github.com/cantbeblank96/Session_Link_Titles/issues)
 
 ## Features
 
@@ -20,6 +22,10 @@ An independent desktop Obsidian plugin that turns pasted URLs into titled Markdo
 Fenced code blocks, frontmatter, common inline-code contexts, existing Markdown link targets, and plain-text paste are excluded from automatic conversion. Existing Markdown links are not batch-retitled. Drag-and-drop and mobile are outside this first release. Markdown context detection is conservative and does not implement every possible nested Markdown construct.
 
 ## Install locally
+
+For the published build, download `main.js`, `manifest.json`, and `styles.css` from the [latest GitHub release](https://github.com/cantbeblank96/Session_Link_Titles/releases/latest), copy them into `<vault>/.obsidian/plugins/session-link-titles/`, then enable the plugin in Obsidian. No build tools are needed for this method.
+
+To build from source:
 
 1. Install Node.js 24+ and run `npm ci --ignore-scripts`.
 2. Run `npm test` and `npm run package`.
@@ -72,8 +78,14 @@ CI runs tests/type checking/build and prepares downloadable build artifacts. It 
 - Test on a clean vault with the stated minimum app version and after application restart.
 - Review the internal Web viewer integration and disclose it in the community submission.
 - Check paste/undo behavior, disabled-plugin cleanup, failed logins and site challenges on supported desktop platforms.
-- Set up your own public repository and report link; no remote repository has been created by this project.
-- Publish a GitHub release tagged exactly `0.1.0` (without `v`) containing `main.js`, `manifest.json`, `styles.css`, then submit the listing according to the official guidelines: <https://github.com/obsidianmd/obsidian-sample-plugin#adding-your-plugin-to-the-community-plugin-list>.
+- Publish a GitHub release tagged exactly `0.1.0` (without `v`) containing `main.js`, `manifest.json`, `styles.css`.
+- Submit through [Obsidian Community](https://community.obsidian.md), using an Obsidian account linked to the repository owner's GitHub account. The current process uses the directory submission form, not a pull request to `obsidian-releases`: <https://docs.obsidian.md/Plugins/Releasing/Submit%20your%20plugin>.
+
+## Authentication and request headers
+
+HTTP headers such as User-Agent, Accept and Referer can affect how a site handles requests, but cannot create an authenticated session or guarantee acceptance. Browser cache stores page resources; it is not a substitute for login cookies or tokens. Copying a complete Chrome profile is neither required nor implemented.
+
+The supported approach is to sign in manually in Obsidian's Web viewer and let the page use that session normally. Session Link Titles does not extract, import or export credentials. Projects such as [BiliNote](https://github.com/JefferyHcool/BiliNote) also offer explicitly authorized browser-extension/session workflows; those are separate integrations, not a feature of this plugin. Login cannot guarantee that every anti-bot check will pass.
 
 ## License and origin
 

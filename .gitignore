@@ -1,0 +1,9 @@
+node_modules/
+main.js
+main.js.map
+dist/
+*.log
+.env
+.env.*
+.DS_Store
+data.json

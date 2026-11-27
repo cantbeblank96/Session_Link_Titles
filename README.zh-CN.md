@@ -4,7 +4,7 @@
 
 独立的 Obsidian 桌面插件：粘贴网址后自动生成带标题的 Markdown 链接；普通请求失败时，可通过 Obsidian 内置网页浏览器加载指定网站，复用其已有会话读取标题。
 
-当前版本为 **0.2.0 测试版**，要求 Obsidian 1.15.0 或以上，尚未在社区市场列出。它不依赖 Named Links、Auto Link Title 或此前的本地辅助插件，也不会修改它们的源码。
+当前版本为 **0.2.0 测试版**，要求 Obsidian 1.15.0 或以上，已在[Obsidian 社区市场发布](https://community.obsidian.md/plugins/session-link-titles)。它不依赖 Named Links、Auto Link Title 或此前的本地辅助插件，也不会修改它们的源码。
 
 [下载版本](https://github.com/cantbeblank96/Session_Link_Titles/releases) · [问题反馈](https://github.com/cantbeblank96/Session_Link_Titles/issues)
 
@@ -22,7 +22,7 @@
 
 ## 安装与开发
 
-普通用户从 [GitHub Release](https://github.com/cantbeblank96/Session_Link_Titles/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，复制到笔记库的 `.obsidian/plugins/session-link-titles/` 后启用即可，无需安装开发工具。以下命令用于从源码构建：
+普通用户可在 Obsidian 第三方插件市场搜索 **Session Link Titles**，或通过[社区页面](https://community.obsidian.md/plugins/session-link-titles)点击 **Add to Obsidian** 安装。手动安装则从 [GitHub Release](https://github.com/cantbeblank96/Session_Link_Titles/releases/latest) 下载 `main.js`、`manifest.json`、`styles.css`，复制到笔记库的 `.obsidian/plugins/session-link-titles/` 后启用即可，无需安装开发工具。以下命令用于从源码构建：
 
 ```sh
 npm ci --ignore-scripts
@@ -61,7 +61,7 @@ Cookie 仅写入内置网页浏览器，不会加到普通 HTTP 请求头中。�
 
 项目采用 MIT 许可证，包含独立 TypeScript 源码、测试、构建与本地安装脚本、CI 及发布文件整理脚本。源码仓库为 [cantbeblank96/Session_Link_Titles](https://github.com/cantbeblank96/Session_Link_Titles)。社区市场需通过 [Obsidian Community](https://community.obsidian.md) 登录账号、绑定 GitHub 并提交审核，GitHub Release 不等于已经上架。
 
-浏览器桥接集中在 `src/browser.ts`，当前依赖 Obsidian 未公开的网页浏览器接口，因此应用升级可能需要适配，**不保证社区审核一定接受**。正式发布前需要补充干净笔记库、重启后及其他桌面系统的验证，并在审核时说明网络与会话行为。完整发布步骤与限制见英文 README。
+浏览器桥接集中在 `src/browser.ts`，当前依赖 Obsidian 未公开的网页浏览器接口，因此应用升级可能需要适配。当前社区审核已完成，页面已公开发布。正式发布前需要补充干净笔记库、重启后及其他桌面系统的验证，并在审核时说明网络与会话行为。完整发布步骤与限制见英文 README。
 
 2026-11-27 已在 Windows / Obsidian 1.15.0 中停用旧标题插件，实测普通网站、知乎文章 `655984589` 和 B 站视频 `BV16Z421e7yb` 的命令抓取与 Markdown 写回。B 站首次冷加载仍出现过 412，在网页加载成功后重试取得标题，因此不保证每次冷加载成功。现有 23 项自动化测试覆盖粘贴处理、异步编辑以及 Cookie 格式、域名边界、过期项、清理与错误处理。
 

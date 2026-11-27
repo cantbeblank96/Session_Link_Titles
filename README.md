@@ -4,7 +4,7 @@
 
 An independent desktop Obsidian plugin that turns pasted URLs into titled Markdown links. When ordinary HTTP fetching fails, selected sites can be loaded in Obsidian's core Web viewer using its existing browser session.
 
-**Status: alpha, version 0.2.0. Not yet listed in Community Plugins.** Requires Obsidian 1.15.0 or newer. No dependency on Named Links, Auto Link Title, or the earlier local fallback helper; their source files are not modified.
+**Status: alpha, version 0.2.0. Published in [Obsidian Community Plugins](https://community.obsidian.md/plugins/session-link-titles).** Requires Obsidian 1.15.0 or newer. No dependency on Named Links, Auto Link Title, or the earlier local fallback helper; their source files are not modified.
 
 [Releases](https://github.com/cantbeblank96/Session_Link_Titles/releases) · [Report a bug](https://github.com/cantbeblank96/Session_Link_Titles/issues)
 
@@ -23,7 +23,7 @@ Fenced code blocks, frontmatter, common inline-code contexts, existing Markdown 
 
 ## Install locally
 
-For the published build, download `main.js`, `manifest.json`, and `styles.css` from the [latest GitHub release](https://github.com/cantbeblank96/Session_Link_Titles/releases/latest), copy them into `<vault>/.obsidian/plugins/session-link-titles/`, then enable the plugin in Obsidian. No build tools are needed for this method.
+Install from the [Obsidian Community listing](https://community.obsidian.md/plugins/session-link-titles) using **Add to Obsidian**, or search for **Session Link Titles** in Community Plugins. For manual installation, download `main.js`, `manifest.json`, and `styles.css` from the [latest GitHub release](https://github.com/cantbeblank96/Session_Link_Titles/releases/latest), copy them into `<vault>/.obsidian/plugins/session-link-titles/`, then enable the plugin in Obsidian. No build tools are needed for this method.
 
 To build from source:
 
@@ -63,7 +63,7 @@ Cookie access uses the same internal desktop Web viewer partition as the core br
 
 ## Compatibility and limitations
 
-Browser integration is isolated in `src/browser.ts`. Obsidian does not currently expose a documented public Web viewer API; this alpha relies on its internal view type and `webview` element. A future Obsidian update may require changes. Community-store acceptance is **not guaranteed**; this dependency and the network/session behavior must be disclosed during review. HTTP-only mode does not use those internal browser hooks.
+Browser integration is isolated in `src/browser.ts`. Obsidian does not currently expose a documented public Web viewer API; this alpha relies on its internal view type and `webview` element. A future Obsidian update may require changes. The community listing is published; this internal dependency and the network/session behavior remain disclosed here for users and reviewers. HTTP-only mode does not use those internal browser hooks.
 
 The two motivating URLs are a Zhihu article and a Bilibili video. Their success in a particular session does not establish compatibility with all content on either site. Error/login title filtering is heuristic. Do not use this plugin to bypass access controls.
 
